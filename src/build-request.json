@@ -1,0 +1,233 @@
+{
+  "kind": "build_request",
+  "title": "Create Smart Health Monitoring Dashboard with IoT Integration",
+  "projectName": "Health Monitor",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create backend data models for storing patient health records including patient ID, name, heart rate (BPM), SPO2 percentage, body temperature, and timestamp for each reading",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Monitor 3 main vitals",
+          "Stores patient history"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Patient model includes fields for id, name, and metadata",
+        "VitalReading model includes heartRate, spo2, temperature, and timestamp",
+        "Data structures support multiple readings per patient"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend API endpoints to receive and store vital sign data from IoT devices, including POST endpoint for submitting new readings with patient ID, heart rate, SPO2, and temperature",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "ESP32 processes and sends data via WiFi",
+          "Automatic data upload to cloud database"
+        ]
+      },
+      "acceptanceCriteria": [
+        "API accepts JSON payloads with vital sign data",
+        "Readings are timestamped automatically on submission",
+        "Endpoint validates required fields before storage"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create backend query endpoints to retrieve patient data including get all patients, get patient by ID, get latest vitals for a patient, and get historical vitals within a time range",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Patient list management",
+          "Historical graphs",
+          "Access from anywhere"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Endpoint returns list of all registered patients",
+        "Endpoint returns complete patient profile with latest vitals",
+        "Endpoint supports filtering vitals by date range"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement alert threshold logic in backend to detect abnormal vital signs (heart rate outside 60-100 BPM, SPO2 below 95%, temperature outside 36.1-37.2°C) and flag readings as critical",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Alert system for abnormal readings",
+          "Threshold-based warning system",
+          "Alert doctors instantly during abnormal conditions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Readings are automatically evaluated against threshold values",
+        "Critical readings are flagged with alert status",
+        "Threshold values are configurable per vital type"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create main dashboard page displaying real-time patient list with their latest vital signs, status indicators (normal/warning/critical), and last update timestamp",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Patient list management",
+          "Real-time monitoring panel",
+          "Live data updates"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows all patients in a grid or list view",
+        "Each patient card displays current heart rate, SPO2, and temperature",
+        "Visual indicators distinguish normal vs abnormal readings",
+        "Timestamps show how recent each reading is"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build patient detail view page showing individual patient information, current vital signs with large numeric displays, visual status indicators (color-coded based on thresholds), and historical data charts",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Displays heart rate (BPM)",
+          "SPO2 percentage",
+          "Body temperature",
+          "Historical graphs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Detail page shows patient name and metadata at the top",
+        "Current vitals displayed prominently with units (BPM, %, °C)",
+        "Color coding indicates normal (green), warning (yellow), critical (red) states",
+        "Line charts show vital trends over time"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement real-time data polling or subscription mechanism to automatically refresh dashboard and patient views when new vitals are submitted, updating displays without manual refresh",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Real-time monitoring",
+          "Live data updates",
+          "Firebase Realtime Database"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard automatically polls for new data at regular intervals",
+        "New readings appear on screen within seconds of submission",
+        "User sees live updates without page reload"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create alerts panel component displaying list of recent critical readings with patient name, vital type, abnormal value, and timestamp, sorted by most recent first",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Alert system for abnormal vitals",
+          "Threshold-based warning system",
+          "Faster emergency response"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Alerts panel shows all flagged critical readings",
+        "Each alert clearly identifies the patient and abnormal vital",
+        "Alerts are sorted chronologically with newest first",
+        "Visual emphasis (icons, colors) highlights severity"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Design authentication flow with login page for doctors and caregivers using Internet Identity, protecting dashboard routes from unauthorized access",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Authentication System",
+          "Secure data backup",
+          "Web dashboard for doctors"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login page prompts for authentication before accessing dashboard",
+        "Authenticated users can access all dashboard features",
+        "Unauthenticated users are redirected to login",
+        "Logout functionality clears session"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Apply a clean, professional medical dashboard design theme with a modern color palette suitable for healthcare applications, clear typography for readability of vital statistics, and intuitive layout that prioritizes critical information",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual design conveys professionalism and trustworthiness appropriate for medical context",
+        "Color scheme uses calming, clinical colors (not blue & purple unless medically appropriate)",
+        "Typography ensures vital numbers and data are highly legible",
+        "Layout hierarchy emphasizes patient status and critical alerts"
+      ]
+    }
+  ],
+  "constraints": [
+    "Cannot integrate with external Firebase services; all data storage must use Internet Computer backend",
+    "Cannot implement SMS/Email alerts to external services; alert system must be in-app only",
+    "Cannot develop ESP32/Arduino firmware; system must accept simulated or pre-formatted IoT data via API",
+    "Cannot implement real-time WebSocket connections; use polling or Internet Computer query mechanisms instead"
+  ],
+  "nonGoals": [
+    "Developing actual ESP32 or Arduino firmware code",
+    "Integrating with external Firebase Realtime Database or Firestore",
+    "Implementing SMS or email notification services",
+    "Creating mobile app versions",
+    "AI-based disease prediction features",
+    "ECG sensor integration",
+    "Blockchain-based medical records",
+    "Multi-hospital system integration"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Medical dashboard hero banner with abstract health monitoring visualization (hero-banner.dim_1200x400.png)",
+      "Heart rate icon in modern medical style (icon-heart.dim_64x64.png)",
+      "SPO2 oxygen saturation icon (icon-spo2.dim_64x64.png)",
+      "Temperature thermometer icon (icon-temp.dim_64x64.png)",
+      "Alert warning icon for critical vitals (icon-alert.dim_64x64.png)"
+    ],
+    "edits": []
+  }
+}

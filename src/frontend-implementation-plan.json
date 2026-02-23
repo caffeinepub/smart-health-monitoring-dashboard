@@ -1,0 +1,178 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Smart Health Monitoring Dashboard Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "summary": "Create main dashboard page displaying real-time patient list with latest vital signs, status indicators, and timestamps",
+      "acceptanceCriteria": [
+        "Dashboard shows all patients in a grid or list view",
+        "Each patient card displays current heart rate, SPO2, and temperature",
+        "Visual indicators distinguish normal vs abnormal readings",
+        "Timestamps show how recent each reading is"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create main dashboard page component that fetches all patients using getAllPatients backend method and displays them in a responsive grid layout. Include visual status indicators (green/yellow/red) based on vital thresholds. Show last update timestamp for each patient. Verify the authorization component's usage instructions before implementing - ensure authentication is required to access this page."
+        },
+        {
+          "path": "frontend/src/components/PatientCard.tsx",
+          "operation": "create",
+          "description": "Create reusable patient card component that displays patient name, latest vitals (heart rate in BPM, SPO2 as percentage, temperature in °C), color-coded status badge, and timestamp. Use icons from generated assets at frontend/public/assets/generated/icon-heart.dim_64x64.png, frontend/public/assets/generated/icon-spo2.dim_64x64.png, and frontend/public/assets/generated/icon-temp.dim_64x64.png. Apply threshold logic: heart rate 60-100 BPM (green), SPO2 ≥95% (green), temperature 36.1-37.2°C (green), otherwise yellow/red."
+        },
+        {
+          "path": "frontend/src/hooks/usePatients.ts",
+          "operation": "create",
+          "description": "Create React Query hook that fetches all patients from backend using getAllPatients method. Return patient list, loading state, and error state. Use authorization component's useActor hook to access the backend actor."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build patient detail view showing individual patient information, current vitals with large displays, visual status indicators, and historical data charts",
+      "acceptanceCriteria": [
+        "Detail page shows patient name and metadata at the top",
+        "Current vitals displayed prominently with units (BPM, %, °C)",
+        "Color coding indicates normal (green), warning (yellow), critical (red) states",
+        "Line charts show vital trends over time"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PatientDetail.tsx",
+          "operation": "create",
+          "description": "Create patient detail page that accepts patientId as route parameter. Fetch patient data using getPatientById and display patient name, latest vitals with large numeric displays and color-coded status. Include historical line charts showing trends for heart rate, SPO2, and temperature over time using the patient's vitals array. Use icons from frontend/public/assets/generated/icon-heart.dim_64x64.png, frontend/public/assets/generated/icon-spo2.dim_64x64.png, frontend/public/assets/generated/icon-temp.dim_64x64.png. Verify the authorization component's usage instructions before implementing - ensure authentication is required."
+        },
+        {
+          "path": "frontend/src/components/VitalChart.tsx",
+          "operation": "create",
+          "description": "Create reusable line chart component for displaying vital sign trends over time. Accept vital type, data points array, and threshold ranges as props. Use a charting library (recharts or similar) to render responsive line charts with color-coded threshold zones. Show timestamps on x-axis and vital values on y-axis."
+        },
+        {
+          "path": "frontend/src/hooks/usePatientDetail.ts",
+          "operation": "create",
+          "description": "Create React Query hook that fetches individual patient data using getPatientById backend method. Accept patientId as parameter and return patient data, loading state, and error state. Use authorization component's useActor hook."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement real-time data polling to automatically refresh dashboard and patient views when new vitals are submitted",
+      "acceptanceCriteria": [
+        "Dashboard automatically polls for new data at regular intervals",
+        "New readings appear on screen within seconds of submission",
+        "User sees live updates without page reload"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePatients.ts",
+          "operation": "modify",
+          "description": "Add polling configuration to usePatients hook using React Query's refetchInterval option. Set polling interval to 5 seconds to fetch fresh patient data automatically. Ensure polling only occurs when user is authenticated and viewing the dashboard."
+        },
+        {
+          "path": "frontend/src/hooks/usePatientDetail.ts",
+          "operation": "modify",
+          "description": "Add polling configuration to usePatientDetail hook using React Query's refetchInterval option. Set polling interval to 5 seconds for automatic updates on patient detail page. Ensure polling is active only when viewing a specific patient."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create alerts panel component displaying recent critical readings with patient name, vital type, abnormal value, and timestamp",
+      "acceptanceCriteria": [
+        "Alerts panel shows all flagged critical readings",
+        "Each alert clearly identifies the patient and abnormal vital",
+        "Alerts are sorted chronologically with newest first",
+        "Visual emphasis (icons, colors) highlights severity"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AlertsPanel.tsx",
+          "operation": "create",
+          "description": "Create alerts panel component that fetches critical alerts using getCriticalAlerts backend method. Display list of patients with critical vitals, showing patient name, which vital is critical, the abnormal value, and timestamp. Sort by most recent first. Use icon from frontend/public/assets/generated/icon-alert.dim_64x64.png for visual emphasis. Apply red/orange color coding for severity. Include polling to refresh alerts automatically."
+        },
+        {
+          "path": "frontend/src/hooks/useCriticalAlerts.ts",
+          "operation": "create",
+          "description": "Create React Query hook that fetches critical alerts from backend using getCriticalAlerts method. Enable polling with 5-second interval for real-time alert updates. Return alerts array, loading state, and error state. Use authorization component's useActor hook."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Integrate AlertsPanel component into the dashboard layout. Position it prominently (sidebar or top section) so critical alerts are immediately visible to medical staff."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Design authentication flow with login page for doctors and caregivers using Internet Identity, protecting dashboard routes from unauthorized access",
+      "acceptanceCriteria": [
+        "Login page prompts for authentication before accessing dashboard",
+        "Authenticated users can access all dashboard features",
+        "Unauthenticated users are redirected to login",
+        "Logout functionality clears session"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Login.tsx",
+          "operation": "create",
+          "description": "Create login page component using Internet Identity authentication. Use the authorization component's useInternetIdentity hook to handle login flow. Include prominent login button, professional medical branding using hero banner from frontend/public/assets/generated/hero-banner.dim_1200x400.png, and brief description of the health monitoring dashboard. Follow authorization component's LoginButton pattern for authentication handling."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetup.tsx",
+          "operation": "create",
+          "description": "Create user profile setup modal component that prompts new users for their name and role (doctor/caregiver). Use authorization component's saveCallerUserProfile method to save the profile. Follow the component's guidance for preventing modal flash by checking getCallerUserProfile and only showing when profile is null. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Create protected route wrapper component that checks authentication status using authorization component's useInternetIdentity hook. Redirect unauthenticated users to login page. Show ProfileSetup modal for authenticated users without a profile. Follow authorization component's pattern for preventing profile setup modal flash."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Configure routing with React Router. Wrap Dashboard and PatientDetail routes with ProtectedRoute component to enforce authentication. Add Login route as public. Include logout functionality in header/navigation using authorization component's clear method and queryClient.clear() to reset cached data."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hook for fetching current user profile using getCallerUserProfile backend method. Follow authorization component's useGetCallerUserProfile pattern to prevent modal flash by properly handling actor loading state. Return profile data, loading state, and isFetched flag."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Apply clean, professional medical dashboard design theme with modern color palette, clear typography, and intuitive layout prioritizing critical information",
+      "acceptanceCriteria": [
+        "Visual design conveys professionalism and trustworthiness appropriate for medical context",
+        "Color scheme uses calming, clinical colors (not blue & purple unless medically appropriate)",
+        "Typography ensures vital numbers and data are highly legible",
+        "Layout hierarchy emphasizes patient status and critical alerts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define medical dashboard design system with professional color palette suitable for healthcare (whites, soft grays, clinical greens for normal, amber for warning, red for critical). Set up typography scale with large, legible fonts for vital numbers. Include status color utilities (normal-green, warning-yellow, critical-red) for vital indicators. Apply calming, trustworthy aesthetic appropriate for medical professionals."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with custom medical theme colors: clinical green for normal vitals, amber for warnings, red for critical states, neutral grays for backgrounds. Define custom font sizes for vital displays (large numbers) and standard medical text. Configure spacing and layout utilities that support clear information hierarchy."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with professional medical dashboard structure. Include header with application title 'Health Monitor', logout button, and user profile display. Use hero banner from frontend/public/assets/generated/hero-banner.dim_1200x400.png in a minimal header or as background accent. Define consistent spacing, card styles, and section hierarchy that prioritizes critical information. Apply clean, clinical design aesthetic."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all authenticated routes with Layout component to apply consistent medical dashboard theme and navigation structure across all pages."
+        }
+      ]
+    }
+  ]
+}

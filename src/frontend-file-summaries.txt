@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, properly structured React components for routes to comply with hooks rules, authentication-based routing, and profile setup modal integration with ThemeProvider wrapper.",
+  "frontend/src/pages/Login.tsx": "Login page with Internet Identity authentication, hero banner, feature highlights, and professional medical branding.",
+  "frontend/src/pages/Dashboard.tsx": "Main dashboard displaying patient statistics, patient cards grid, and critical alerts panel with real-time polling.",
+  "frontend/src/pages/PatientDetail.tsx": "Individual patient detail page showing current vitals with large displays, color-coded status indicators, and historical trend charts.",
+  "frontend/src/components/Layout.tsx": "Main layout wrapper with header navigation, user profile display, logout functionality, and footer with attribution.",
+  "frontend/src/components/PatientCard.tsx": "Reusable patient card component displaying patient name, latest vitals with icons, color-coded status badges, and navigation to detail view.",
+  "frontend/src/components/AlertsPanel.tsx": "Critical alerts panel showing patients with abnormal vitals, sorted by timestamp with visual emphasis and navigation, with proper TypeScript type definitions for critical vitals array.",
+  "frontend/src/components/VitalChart.tsx": "Line chart component for displaying vital sign trends over time with threshold reference lines using Recharts.",
+  "frontend/src/components/ProfileSetup.tsx": "Modal dialog for first-time user profile setup with name and role selection, preventing dismissal until completed.",
+  "frontend/src/hooks/usePatients.ts": "React Query hook for fetching all patients with 5-second polling interval for real-time updates.",
+  "frontend/src/hooks/usePatientDetail.ts": "React Query hook for fetching individual patient data by ID with automatic polling.",
+  "frontend/src/hooks/useCriticalAlerts.ts": "React Query hook for fetching critical alerts with 5-second polling for real-time alert monitoring.",
+  "frontend/src/hooks/useUserProfile.ts": "React Query hooks for fetching and saving user profiles with proper actor loading state handling to prevent modal flash.",
+  "frontend/src/lib/vitalThresholds.ts": "Utility functions for determining vital sign status (normal/warning/critical) based on medical thresholds with styling configurations.",
+  "frontend/src/index.css": "Global styles with OKLCH-based medical color system including professional healthcare palette (medical teal, clinical greens, warning amber, critical red) for light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with medical theme colors (medical, normal, warning, critical status colors) and custom design tokens."
+}

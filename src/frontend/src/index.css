@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Medical color palette - Professional healthcare theme */
+        --background: 0.99 0 0;
+        --foreground: 0.2 0 0;
+        --card: 1 0 0;
+        --card-foreground: 0.2 0 0;
+        --popover: 1 0 0;
+        --popover-foreground: 0.2 0 0;
+        
+        /* Primary - Medical teal/cyan for trust and professionalism */
+        --primary: 0.55 0.12 195;
+        --primary-foreground: 0.99 0 0;
+        
+        /* Secondary - Soft gray for backgrounds */
+        --secondary: 0.96 0 0;
+        --secondary-foreground: 0.2 0 0;
+        
+        /* Muted - Light gray for subtle elements */
+        --muted: 0.96 0 0;
+        --muted-foreground: 0.5 0 0;
+        
+        /* Accent - Lighter medical blue */
+        --accent: 0.94 0.02 220;
+        --accent-foreground: 0.2 0 0;
+        
+        /* Destructive - Medical red for critical alerts */
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.99 0 0;
+        
+        /* Border and input */
+        --border: 0.9 0 0;
+        --input: 0.9 0 0;
+        --ring: 0.55 0.12 195;
+        
+        /* Medical-specific colors */
+        --medical-50: 0.97 0.02 195;
+        --medical-100: 0.94 0.04 195;
+        --medical-500: 0.55 0.12 195;
+        --medical-600: 0.48 0.14 195;
+        --medical-700: 0.42 0.15 195;
+        
+        /* Normal status - Green for healthy vitals */
+        --normal-50: 0.97 0.02 145;
+        --normal-100: 0.93 0.05 145;
+        --normal-200: 0.88 0.08 145;
+        --normal-300: 0.82 0.11 145;
+        --normal-600: 0.58 0.15 145;
+        --normal-700: 0.48 0.16 145;
+        
+        /* Warning status - Amber for concerning vitals */
+        --warning-50: 0.97 0.02 75;
+        --warning-100: 0.93 0.06 75;
+        --warning-200: 0.88 0.10 75;
+        --warning-300: 0.82 0.13 75;
+        --warning-600: 0.62 0.18 75;
+        --warning-700: 0.52 0.19 75;
+        
+        /* Critical status - Red for dangerous vitals */
+        --critical-50: 0.97 0.02 25;
+        --critical-100: 0.93 0.06 25;
+        --critical-200: 0.88 0.10 25;
+        --critical-300: 0.82 0.13 25;
+        --critical-600: 0.55 0.22 25;
+        --critical-700: 0.45 0.23 25;
+        --critical-900: 0.30 0.20 25;
+        
+        /* Chart colors */
+        --chart-1: 0.58 0.15 145;
+        --chart-2: 0.55 0.12 195;
+        --chart-3: 0.62 0.18 75;
+        --chart-4: 0.55 0.22 25;
+        --chart-5: 0.65 0.15 280;
+    }
+
+    .dark {
+        --background: 0.15 0 0;
+        --foreground: 0.98 0 0;
+        --card: 0.20 0 0;
+        --card-foreground: 0.98 0 0;
+        --popover: 0.18 0 0;
+        --popover-foreground: 0.98 0 0;
+        
+        --primary: 0.65 0.12 195;
+        --primary-foreground: 0.15 0 0;
+        
+        --secondary: 0.25 0 0;
+        --secondary-foreground: 0.98 0 0;
+        
+        --muted: 0.25 0 0;
+        --muted-foreground: 0.65 0 0;
+        
+        --accent: 0.30 0.05 195;
+        --accent-foreground: 0.98 0 0;
+        
+        --destructive: 0.60 0.22 25;
+        --destructive-foreground: 0.98 0 0;
+        
+        --border: 0.30 0 0;
+        --input: 0.30 0 0;
+        --ring: 0.65 0.12 195;
+        
+        --medical-50: 0.25 0.05 195;
+        --medical-100: 0.30 0.08 195;
+        --medical-500: 0.65 0.12 195;
+        --medical-600: 0.70 0.13 195;
+        --medical-700: 0.75 0.14 195;
+        
+        --normal-50: 0.25 0.05 145;
+        --normal-100: 0.30 0.08 145;
+        --normal-200: 0.35 0.10 145;
+        --normal-300: 0.40 0.12 145;
+        --normal-600: 0.65 0.15 145;
+        --normal-700: 0.70 0.16 145;
+        
+        --warning-50: 0.25 0.05 75;
+        --warning-100: 0.30 0.08 75;
+        --warning-200: 0.35 0.11 75;
+        --warning-300: 0.40 0.13 75;
+        --warning-600: 0.68 0.18 75;
+        --warning-700: 0.73 0.19 75;
+        
+        --critical-50: 0.25 0.05 25;
+        --critical-100: 0.30 0.08 25;
+        --critical-200: 0.35 0.11 25;
+        --critical-300: 0.40 0.13 25;
+        --critical-600: 0.60 0.22 25;
+        --critical-700: 0.65 0.23 25;
+        --critical-900: 0.75 0.20 25;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .bg-medical-50 { background-color: oklch(var(--medical-50)); }
+    .bg-medical-100 { background-color: oklch(var(--medical-100)); }
+    .bg-medical-500 { background-color: oklch(var(--medical-500)); }
+    .bg-medical-600 { background-color: oklch(var(--medical-600)); }
+    .bg-medical-700 { background-color: oklch(var(--medical-700)); }
+    
+    .text-medical-600 { color: oklch(var(--medical-600)); }
+    .text-medical-700 { color: oklch(var(--medical-700)); }
+    
+    .hover\:bg-medical-600:hover { background-color: oklch(var(--medical-600)); }
+    .hover\:bg-medical-700:hover { background-color: oklch(var(--medical-700)); }
+    .hover\:text-medical-700:hover { color: oklch(var(--medical-700)); }
+    
+    .bg-normal-50 { background-color: oklch(var(--normal-50)); }
+    .bg-normal-100 { background-color: oklch(var(--normal-100)); }
+    .bg-normal-200 { background-color: oklch(var(--normal-200)); }
+    .text-normal-600 { color: oklch(var(--normal-600)); }
+    .text-normal-700 { color: oklch(var(--normal-700)); }
+    .border-normal-200 { border-color: oklch(var(--normal-200)); }
+    .border-normal-300 { border-color: oklch(var(--normal-300)); }
+    
+    .bg-warning-50 { background-color: oklch(var(--warning-50)); }
+    .bg-warning-100 { background-color: oklch(var(--warning-100)); }
+    .bg-warning-200 { background-color: oklch(var(--warning-200)); }
+    .text-warning-600 { color: oklch(var(--warning-600)); }
+    .text-warning-700 { color: oklch(var(--warning-700)); }
+    .border-warning-200 { border-color: oklch(var(--warning-200)); }
+    .border-warning-300 { border-color: oklch(var(--warning-300)); }
+    
+    .bg-critical-50 { background-color: oklch(var(--critical-50)); }
+    .bg-critical-100 { background-color: oklch(var(--critical-100)); }
+    .bg-critical-200 { background-color: oklch(var(--critical-200)); }
+    .text-critical-600 { color: oklch(var(--critical-600)); }
+    .text-critical-700 { color: oklch(var(--critical-700)); }
+    .text-critical-900 { color: oklch(var(--critical-900)); }
+    .border-critical-200 { border-color: oklch(var(--critical-200)); }
+    .border-critical-300 { border-color: oklch(var(--critical-300)); }
+}

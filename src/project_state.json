@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "IoT + Cloud-Based Real-Time Patient Monitoring System - Smart Health Monitoring Dashboard built with React.js, Firebase, and ESP32/Arduino sensors for monitoring patient vitals (heart rate, SPO2, temperature) with real-time cloud storage and doctor dashboard",
+  "architectural_notes": [
+    "Frontend: React.js web application",
+    "Backend/Cloud: Firebase (Realtime Database + optional Firestore)",
+    "IoT Hardware: ESP32/Arduino with MAX30100/MAX30102 (heart rate + SPO2) and temperature sensors (DS18B20/LM35)",
+    "Data flow: Sensors → ESP32 → WiFi → Firebase → React Dashboard",
+    "Authentication: Firebase Authentication system",
+    "Hosting: Firebase Hosting or Vercel",
+    "Real-time data synchronization using Firebase Realtime DB",
+    "Alert system: Threshold-based SMS/Email notifications for abnormal readings"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Medical dashboard hero banner with abstract health monitoring visualization (hero-banner.dim_1200x400.png)\n- Heart rate icon in modern medical style (icon-heart.dim_64x64.png)\n- SPO2 oxygen saturation icon (icon-spo2.dim_64x64.png)\n- Temperature thermometer icon (icon-temp.dim_64x64.png)\n- Alert warning icon for critical vitals (icon-alert.dim_64x64.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-main-dashboard-page-displaying-real-time-patient-list-with-their-latest-vital-signs-status-indicators-normal-warning-critical-and-last-update-timestamp",
+      "title": "Create main dashboard page displaying real-time patient list with their latest vital signs, status indicators (normal/warning/critical), and last update timestamp",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-patient-detail-view-page-showing-individual-patient-information-current-vital-signs-with-large-numeric-displays-visual-status-indicators-color-coded-based-on-thresholds-and-historical-data-charts",
+      "title": "Build patient detail view page showing individual patient information, current vital signs with large numeric displays, visual status indicators (color-coded based on thresholds), and historical data charts",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-real-time-data-polling-or-subscription-mechanism-to-automatically-refresh-dashboard-and-patient-views-when-new-vitals-are-submitted-updating-displays-without-manual-refresh",
+      "title": "Implement real-time data polling or subscription mechanism to automatically refresh dashboard and patient views when new vitals are submitted, updating displays without manual refresh",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-alerts-panel-component-displaying-list-of-recent-critical-readings-with-patient-name-vital-type-abnormal-value-and-timestamp-sorted-by-most-recent-first",
+      "title": "Create alerts panel component displaying list of recent critical readings with patient name, vital type, abnormal value, and timestamp, sorted by most recent first",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-authentication-flow-with-login-page-for-doctors-and-caregivers-using-internet-identity-protecting-dashboard-routes-from-unauthorized-access",
+      "title": "Design authentication flow with login page for doctors and caregivers using Internet Identity, protecting dashboard routes from unauthorized access",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-professional-medical-dashboard-design-theme-with-a-modern-color-palette-suitable-for-healthcare-applications-clear-typography-for-readability-of-vital-statistics-and-intuitive-layout-that-prioritizes-critical-information",
+      "title": "Apply a clean, professional medical dashboard design theme with a modern color palette suitable for healthcare applications, clear typography for readability of vital statistics, and intuitive layout that prioritizes critical information",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Real-time vital monitoring display (heart rate, SPO2, temperature)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Firebase Realtime Database integration for cloud data storage",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Doctor dashboard with patient list management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Alert system for abnormal vitals with threshold warnings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Historical data graphs for patient monitoring",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Authentication system for secure access",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "ESP32/Arduino firmware for sensor data collection and WiFi transmission",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create backend data models for storing patient health records including patient ID, name, heart rate (BPM), SPO2 percentage, body temperature, and timestamp for each reading",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement backend API endpoints to receive and store vital sign data from IoT devices, including POST endpoint for submitting new readings with patient ID, heart rate, SPO2, and temperature",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Create backend query endpoints to retrieve patient data including get all patients, get patient by ID, get latest vitals for a patient, and get historical vitals within a time range",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement alert threshold logic in backend to detect abnormal vital signs (heart rate outside 60-100 BPM, SPO2 below 95%, temperature outside 36.1-37.2°C) and flag readings as critical",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Smart Health Monitoring Dashboard",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
